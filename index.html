@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Figtree:ital,wght@0,300..900;1,300..900&family=Manrope:wght@200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <title>Frontend Mentor | Newsletter sign-up form with success message</title>
+  <style>
+    html,
+    body {
+
+      font-size: 16px;
+      height: 100%;
+      font-family: 'Roboto';
+      font-weight: 400;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: hsl(235, 18%, 26%);
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .signup-card {
+      display: flex;
+      width: 60%;
+      padding: 16px 16px;
+      background-color: white;
+      border-radius: 32px;
+    }
+
+    .image {
+      background-image: url("assets/images/illustration-sign-up-desktop.svg");
+      max-width: 50%;
+      height: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    
+    h1 {
+      font-weight: 700;
+      font-size: 2.8rem;
+    }
+
+    h2 {
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    li {
+      list-style: none;
+      position: relative;
+      margin-left: 0;
+      margin-bottom: 8px;
+      right: 12px;
+    }
+
+    li::before {
+      content: "";
+      position: absolute;
+      left: -28px;
+      top: 3px;
+      height: 16px;
+      width: 16px;
+
+      background: url("assets/images/icon-success.svg") no-repeat center/contain;
+    }
+
+    ul {
+      margin: 0;
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    input {
+      padding: 14px 16px;
+      border: 2px solid hsl(0, 0%, 58%);
+      border-radius: 7px;
+      font-size: 1rem;
+    }
+
+    input:focus {
+      outline: none;
+    }
+
+    form button:last-child {
+      color: white;
+      margin-top: 18px;
+      border-radius: 7px;
+
+
+      background-color: hsl(234, 29%, 20%);
+      padding: 18px 32px;
+
+      cursor: pointer;
+
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .form {
+      display: flex;
+
+      flex-direction: column;
+      gap: 18px;
+      margin: auto 28px;
+      width: 50%;        
+    }
+
+
+    label {
+      font-weight: 700;
+    }
+    span{
+      margin-left: 110px;
+      color: red;
+
+      visibility: hidden;
+    }
+    @media (max-width: 375px){
+      .signup-card{
+        width: max-content;
+        padding: 0;
+
+        flex-direction: column-reverse;
+        border-radius: 0;
+        overflow: scroll;
+      }
+      
+  .image {
+    background-image: url("assets/images/illustration-sign-up-mobile.svg");
+  }
+      .form{
+        width: 100vw;
+        margin: 0;
+        box-sizing: border-box;
+
+        height: 60%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="signup-card">
+    <div class="form">
+      <h1>Stay updated!</h1>
+
+      <h2>Join 60,000+ product managers receiving monthly updates on:</h2>
+      <ul>
+        <li>Product discovery and building what matters</li>
+        <li>Measuring to ensure updates are a success</li>
+        <li>And much more!</li>
+      </ul>
+      <form id="email_form">
+        <div>
+        <label for="email">Email address</label>
+        <span id="error_message">Valid Email Required</span></div>
+        <input type="text" id="email" name="email" placeholder="email@company.com">
+
+        <button type="submit">Subscribe to monthly newsletter</button>
+      </form>
+    </div>
+  <img class="image">
+  </div>
+  <script>
+    const emailForm = document.getElementById("email_form");
+    const err_msg = document.getElementById("error_message")
+
+    emailForm.addEventListener("submit", function (event) {
+      const emailInput = document.getElementById("email");
+      const emailValue = emailInput.value.trim();
+
+      const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+      event.preventDefault();
+
+      if (pattern.test(emailValue)) {
+        err_msg.style.visibility = "hidden";
+        localStorage.setItem("subscribedemail", emailValue);  
+        window.location.href="message.html";
+      }  
+      else{
+        
+        err_msg.style.visibility = "visible";
+        event.preventDefault();  
+      }
+    });
+  </script>
+</body>
+
+</html>
