@@ -40,12 +40,17 @@
       border-radius: 32px;
     }
 
-    .image {
-      background-image: url("assets/images/illustration-sign-up-desktop.svg");
+    .tablet{
+      display: none;
+    }
+
+    .mobile{
+      display: none;
+    }
+
+    .desktop {
       max-width: 50%;
       height: 100%;
-      height: auto;
-      object-fit: contain;
     }
     
     h1 {
@@ -129,34 +134,68 @@
     }
 
 
+    .lable-class{
+      display: flex;
+    }
+
+
+
     label {
       font-weight: 700;
     }
     span{
-      margin-left: 110px;
+      margin-left: auto;
       color: red;
 
       visibility: hidden;
     }
-    @media (max-width: 375px){
-      .signup-card{
-        width: max-content;
-        padding: 0;
-
-        flex-direction: column-reverse;
-        border-radius: 0;
+    @media (max-width: 1024px){
+      body{
         overflow: scroll;
       }
+      .signup-card{
+        flex-direction: column;
+        width: 100vw;
+        border-radius: 0;
+        padding: 0;
+      }
       
-  .image {
-    background-image: url("assets/images/illustration-sign-up-mobile.svg");
-  }
+
+      .mobile{
+        display: none;
+      }
+      .desktop{
+        display: none;
+      }
       .form{
+        flex: 1 1 50%; 
         width: 100vw;
         margin: 0;
         box-sizing: border-box;
-
-        height: 60%;
+        gap: 36px;
+        margin: 72px 0;
+        padding: 0 100px; 
+      }
+      .tablet{
+        display: block;
+      }
+      @media (max-width: 768px){
+        body{
+          height: fit-content;
+        }
+        .mobile{
+          display: block;
+          margin-top: 0;
+        }
+        .desktop{
+          display: none;
+        }
+        .tablet{
+          display: none;
+        }
+        .form{
+          padding: 0 20px;
+        }
       }
     }
   </style>
@@ -164,6 +203,8 @@
 
 <body>
   <div class="signup-card">
+    <img class="tablet" src="assets/images/illustration-sign-up-tablet.svg"> 
+    <img class="mobile" src="assets/images/illustration-sign-up-mobile.svg">
     <div class="form">
       <h1>Stay updated!</h1>
 
@@ -174,7 +215,7 @@
         <li>And much more!</li>
       </ul>
       <form id="email_form">
-        <div>
+        <div class="lable-class ">
         <label for="email">Email address</label>
         <span id="error_message">Valid Email Required</span></div>
         <input type="text" id="email" name="email" placeholder="email@company.com">
@@ -182,7 +223,7 @@
         <button type="submit">Subscribe to monthly newsletter</button>
       </form>
     </div>
-  <img class="image">
+    <img class="desktop" src="assets/images/illustration-sign-up-desktop.svg">
   </div>
   <script>
     const emailForm = document.getElementById("email_form");
